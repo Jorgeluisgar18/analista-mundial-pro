@@ -6,6 +6,10 @@ import { DateMatchFinder } from "@/components/home/DateMatchFinder";
 import { demoMatches } from "@/data/demo";
 import type { NormalizedMatch } from "@/types/domain";
 
+const requestConnection = vi.hoisted(() => vi.fn(async () => {}));
+
+vi.mock("next/server", () => ({ connection: requestConnection }));
+
 vi.mock("@/components/health/HealthPanel", () => ({
   HealthPanel: () => null,
 }));
@@ -37,6 +41,22 @@ describe("DateMatchFinder", () => {
     cleanup();
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
+    vi.useRealTimers();
+    requestConnection.mockReset();
+    requestConnection.mockResolvedValue(undefined);
+  });
+
+  it("initializes the Colombian date after the incoming request begins", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-03T04:59:00Z"));
+    requestConnection.mockImplementation(async () => {
+      vi.setSystemTime(new Date("2026-12-03T05:01:00Z"));
+    });
+
+    render(await Home());
+
+    expect(screen.getByLabelText("Fecha")).toHaveValue("2026-12-03");
+    expect(requestConnection).toHaveBeenCalledOnce();
   });
 
   it("busca y muestra partidos normalizados", async () => {
@@ -170,10 +190,10 @@ describe("DateMatchFinder", () => {
     expect(screen.getByLabelText("Competición")).toBeVisible();
   });
 
-  it("presenta el gráfico de portada sin solicitar datos de salud", () => {
+  it("presenta el gráfico de portada sin solicitar datos de salud", async () => {
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
-    render(<Home />);
+    render(await Home());
 
     expect(
       screen.getByRole("img", {

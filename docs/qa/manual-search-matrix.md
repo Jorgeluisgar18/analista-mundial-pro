@@ -15,6 +15,7 @@ Las entradas sugeridas son puntos de partida; si una API cambia calendario/cober
 
 | Area | Caso | Entrada sugerida | Resultado esperado |
 |---|---|---|---|
+| Fecha inicial | Abrir la portada después del día del deploy | Fecha actual en Colombia | El selector muestra el día de la solicitud en Colombia, no la fecha del build; permite cambiar la fecha manualmente. |
 | Busqueda por seleccion | Mundial/selecciones en fecha conocida | `2026-06-15`, competicion Mundial/selecciones o `all` | Lista real o vacio explicado; banderas visibles; hora COT. |
 | Busqueda por liga | Premier League | Fecha de temporada activa + Premier League | Lista real o vacio explicado por proveedor/cuota/calendario. |
 | Busqueda UEFA | Champions League | Fecha de jornada UEFA + Champions League | Lista real o vacio explicado. |

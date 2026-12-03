@@ -1,10 +1,12 @@
 import Link from "next/link";
+import { connection } from "next/server";
 import { DateMatchFinder } from "@/components/home/DateMatchFinder";
 import { HealthPanel } from "@/components/health/HealthPanel";
 import { ResponsibleGamingNotice } from "@/components/shared/ResponsibleGamingNotice";
 import { todayInAppTimeZone } from "@/lib/time/colombia";
 
-export default function Home() {
+export default async function Home() {
+  await connection();
   return (
     <div className="home-page">
       <header className="home-header">

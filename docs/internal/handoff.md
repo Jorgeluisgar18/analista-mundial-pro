@@ -2,8 +2,8 @@
 
 **Fecha:** 2026-12-17
 **Rama:** `master`
-**Último commit remoto verificado:** `d1c84e9 docs: record second production verification of match names`
-**Producción:** [Analista Mundial Pro](https://analista-mundial-pro.netlify.app) sirve el commit `d1c84e9`. [Deploy activo de Netlify](https://app.netlify.com/sites/6073f21c-d88f-48ea-95d1-cf970547f932/deploys/6b2454201db413f1ee585712) publicado y en estado `ready` a las 16:30 COT.
+**Último commit remoto verificado:** `ada60ec docs: record production recheck on d1c84e9` (solo documentación; [CI aprobado](https://github.com/Jorgeluisgar18/analista-mundial-pro/actions/runs/50164176753)).
+**Producción:** [Analista Mundial Pro](https://analista-mundial-pro.netlify.app) respondió HTTP 200. El último SHA confirmado en Netlify fue `d1c84e9` ([deploy verificado](https://app.netlify.com/sites/6073f21c-d88f-48ea-95d1-cf970547f932/deploys/6b2454201db413f1ee585712), listo a las 16:30 COT). No se volvió a confirmar el SHA servido en el chequeo público.
 **Regla operativa:** no hacer deploy manual ni promover Netlify sin autorizacion explicita del owner.
 
 ## 1. Estado actual confiable
@@ -79,6 +79,7 @@ Remove-Item Env:\SMOKE_BASE_URL
 
 | Fecha | IA | Tareas | Resultado | Siguiente paso |
 |---|---|---|---|---|
+| 2026-12-17 | Codex | Cerrar el piloto offline de xG reciente en Premier League 2025/26. | 223 de 380 partidos verificables al corte de 24 h; la variante empeoró log loss y Brier en el total y también al excluir los tres partidos de mayor impacto en mayo antes de la última jornada. | No incorporar la variante. Mantener el modelo productivo actual (véase la sección 10). |
 | 2026-12-17 | Codex | Unificar los nombres de selecciones entre el buscador y la cabina. | El encabezado y el título de la pestaña comparten el formato que elimina el sufijo del proveedor «National Team», incluso en detalles leídos de caché. El commit `cd8ad76` se publicó desde `origin/master` y Netlify confirmó que quedó activo en producción. | Verificación de producción completada (véase la sección 9). |
 | 2026-12-17 | Codex | Conservar el foco al buscar partidos. | El botón usa `aria-disabled` durante la consulta y el handler evita solicitudes duplicadas. En Edge, Narrador anunció el 503 simulado, el foco siguió en Buscar partidos y un segundo Enter completó el reintento sin pulsar Tab. Playwright cubre el foco y el bloqueo de envíos repetidos. | Sin pendientes de esta prueba local. |
 | 2026-12-16 | Codex | Corrección de los cuatro hallazgos de la auditoría del dashboard. | El buscador anuncia el error en una región de alerta persistente. Playwright verificó un HTTP 503 simulado y un reintento exitoso, el encabezado principal y el título de la cabina, el acceso a Administración a 320 px y la descarga exclusiva del fondo móvil WebP (50.004 bytes frente a 1.845.660 del PNG). | Narrador de Windows en Edge anunció el 503. El botón pierde el foco mientras está deshabilitado. El reintento con teclado funciona al volver al botón y pulsar Enter. Queda pendiente conservar el foco durante la consulta. |
@@ -111,3 +112,19 @@ En Chromium con una vista móvil de 390 px, el buscador de producción devolvió
 La prueba se repitió en producción sobre `235a1c5`, con Chromium a 390 px. La búsqueda del 15 de junio de 2026 y las tres cabinas de la tabla respondieron HTTP 200. En cada partido, los nombres cortos volvieron a coincidir en el buscador, el encabezado principal visible y accesible, y el título de la pestaña. [Deploy de 235a1c5 en Netlify](https://app.netlify.com/sites/6073f21c-d88f-48ea-95d1-cf970547f932/deploys/6b240e4165bf651a1c5c3fe4)
 
 Se verificaron nuevamente los tres partidos de la tabla en producción sobre `d1c84e9`, con Chromium a 390 px. La búsqueda del 15 de junio de 2026 y las tres cabinas respondieron HTTP 200. Los nombres cortos coincidieron en los resultados del buscador, el encabezado principal visible y accesible, y el título de la pestaña. [Deploy activo de Netlify](https://app.netlify.com/sites/6073f21c-d88f-48ea-95d1-cf970547f932/deploys/6b2454201db413f1ee585712)
+
+## 10. Cierre del piloto de xG reciente
+
+Comparación offline y pareada de probabilidades 1X2, con el mismo motor y configuración por defecto para ambas variantes. La única diferencia fue usar xG histórico reciente en vez del respaldo con goles del modelo base. Se exigió disponibilidad verificable al menos 24 horas antes del inicio y xG de al menos cinco de los últimos ocho partidos de liga por equipo. No fue una réplica de la calibración productiva.
+
+| Muestra | Partidos | Log loss: base → xG | Brier: base → xG |
+|---|---:|---:|---:|
+| Premier League 2025/26, total elegible | 223/380 | 1,01305 → 1,01943 | 0,60558 → 0,61048 |
+| Última ampliación, abril y mayo | 46 | 1,04419 → 1,08332 | 0,62956 → 0,65577 |
+| Mayo, antes de la última jornada | 20 | 1,05073 → 1,11022 | 0,63645 → 0,67329 |
+| Última jornada, 24 de mayo | 10 | 1,15239 → 1,17771 | 0,70151 → 0,72136 |
+| Mayo antes del cierre, sin Chelsea–Forest, Newcastle–Brighton y Bournemouth–Crystal Palace | 17 | 1,06264 → 1,07601 | 0,64529 → 0,64880 |
+
+Los intervalos pareados del 95 % del total cruzaron cero. La exclusión de los tres partidos fue un chequeo de sensibilidad posterior a los resultados, no una validación independiente. **Decisión: no incorporar esta variante; el modelo y la configuración de producción siguen sin cambios.**
+
+Fuentes trazables de la ampliación: [copia de Understat del 11 de abril](https://github.com/tir-p/AI-Football-League-Predictor/blob/d138d05a4b5dc1fe996abc479e23c4f52753e4ce/data/raw/matches_raw.csv), [archivo congelado del 18 de abril](https://github.com/peteowen1/pannadata/releases/tag/understat-latest), [captura de Understat del 27 de abril](https://web.archive.org/web/20260427214734id_/https://understat.com/match/29114) y [copia de mayo, verificada en la revisión del 22 de mayo](https://github.com/WanyoikeNgugi/football-intelligence/tree/2d648a01b503d2c4c603c44c999b7a59468c9d35/data/EPL/2025/teams).

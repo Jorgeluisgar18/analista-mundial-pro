@@ -2,6 +2,7 @@
 
 import React from "react";
 import { TeamVisual } from "@/components/shared/TeamVisual";
+import { matchTeamDisplayName, matchTitle } from "@/lib/format/matchTitle";
 import { APP_TIME_ZONE_ABBREVIATION } from "@/lib/time/colombia";
 import type { AnalysisResult } from "@/types/domain";
 
@@ -13,31 +14,31 @@ function matchMetaText(match: AnalysisResult["match"]) {
 
 export function MatchHero({ analysis }: { analysis: AnalysisResult }) {
   const match = analysis.match;
+  const { kind } = match.competition;
+  const home = { ...match.homeTeam, name: matchTeamDisplayName(match.homeTeam.name, kind) };
+  const away = { ...match.awayTeam, name: matchTeamDisplayName(match.awayTeam.name, kind) };
   return (
     <header className="match-hero">
       <div className="match-hero-light" />
       <span className="section-kicker">
         {match.competition.name} · {match.competition.stage}
       </span>
-      <h1
-        className="match-versus"
-        aria-label={`${match.homeTeam.name} vs. ${match.awayTeam.name}`}
-      >
+      <h1 className="match-versus" aria-label={matchTitle(match)}>
         <span className="match-versus-team">
           <TeamVisual
-            team={match.homeTeam}
-            competitionKind={match.competition.kind}
+            team={home}
+            competitionKind={kind}
             side="home"
             size="hero"
           />
-          <strong>{match.homeTeam.name}</strong>
+          <strong>{home.name}</strong>
         </span>
         <i aria-hidden="true">×</i>
         <span className="match-versus-team">
-          <strong>{match.awayTeam.name}</strong>
+          <strong>{away.name}</strong>
           <TeamVisual
-            team={match.awayTeam}
-            competitionKind={match.competition.kind}
+            team={away}
+            competitionKind={kind}
             side="away"
             size="hero"
           />

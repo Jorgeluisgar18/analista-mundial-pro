@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { AnalysisCabin } from "@/components/analysis/AnalysisCabin";
+import { matchTitle } from "@/lib/format/matchTitle";
 import { getAnalysis } from "@/lib/services/analysisService";
 import { isProductionDataUnavailableError } from "@/lib/runtime/productionPolicy";
 
@@ -24,8 +25,7 @@ export async function generateMetadata({ params }: MatchPageProps): Promise<Meta
   if (result === "unavailable") return { title: "Datos reales no disponibles" };
   if (!result) return {};
 
-  const { homeTeam, awayTeam } = result.analysis.match;
-  return { title: `${homeTeam.name} vs. ${awayTeam.name}` };
+  return { title: matchTitle(result.analysis.match) };
 }
 
 export default async function MatchPage({ params }: MatchPageProps) {

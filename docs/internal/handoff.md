@@ -2,8 +2,8 @@
 
 **Fecha:** 2026-12-17
 **Rama:** `master`
-**Último commit remoto verificado:** `cd8ad76 fix(match): align team names with search results`
-**Producción:** [Analista Mundial Pro](https://analista-mundial-pro.netlify.app) sirve el commit `cd8ad76`. [Deploy de Netlify](https://app.netlify.com/sites/6073f21c-d88f-48ea-95d1-cf970547f932/deploys/6b240bc2e685a03aa274bfa1) publicado y en estado `ready` a las 11:21 COT.
+**Último commit remoto verificado:** `235a1c5 docs: record production verification of match names`
+**Producción:** [Analista Mundial Pro](https://analista-mundial-pro.netlify.app) sirve el commit `235a1c5`. [Deploy activo de Netlify](https://app.netlify.com/sites/6073f21c-d88f-48ea-95d1-cf970547f932/deploys/6b240e4165bf651a1c5c3fe4) publicado y en estado `ready` a las 11:31 COT.
 **Regla operativa:** no hacer deploy manual ni promover Netlify sin autorizacion explicita del owner.
 
 ## 1. Estado actual confiable
@@ -98,7 +98,7 @@ Remove-Item Env:\SMOKE_BASE_URL
 
 ## 9. Verificación de producción del 2026-12-17
 
-Netlify publicó `cd8ad76029e6c603267555411208891cd332dcb2` desde `origin/master` y confirmó que era el deploy activo. [Deploy en Netlify](https://app.netlify.com/sites/6073f21c-d88f-48ea-95d1-cf970547f932/deploys/6b240bc2e685a03aa274bfa1)
+La primera verificación se hizo sobre el commit `cd8ad76`, publicado desde `origin/master`. [Deploy inicial en Netlify](https://app.netlify.com/sites/6073f21c-d88f-48ea-95d1-cf970547f932/deploys/6b240bc2e685a03aa274bfa1)
 
 En Chromium con una vista móvil de 390 px, el buscador de producción devolvió HTTP 200 y tres resultados para el 15 de junio de 2026. Cada cabina respondió HTTP 200. Los nombres del encabezado principal, incluido su nombre accesible, y del título de la pestaña coincidieron con los del buscador.
 
@@ -107,3 +107,5 @@ En Chromium con una vista móvil de 390 px, el buscador de producción devolvió
 | [Spain vs. Cape Verde Islands](https://analista-mundial-pro.netlify.app/match/footballdata-io--204644) | Spain vs. Cape Verde Islands · Analista Mundial Pro |
 | [Belgium vs. Egypt](https://analista-mundial-pro.netlify.app/match/footballdata-io--204624) | Belgium vs. Egypt · Analista Mundial Pro |
 | [Saudi Arabia vs. Uruguay](https://analista-mundial-pro.netlify.app/match/footballdata-io--204630) | Saudi Arabia vs. Uruguay · Analista Mundial Pro |
+
+La prueba se repitió en producción sobre `235a1c5`, con Chromium a 390 px. La búsqueda del 15 de junio de 2026 y las tres cabinas de la tabla respondieron HTTP 200. En cada partido, los nombres cortos volvieron a coincidir en el buscador, el encabezado principal visible y accesible, y el título de la pestaña. [Deploy activo de Netlify](https://app.netlify.com/sites/6073f21c-d88f-48ea-95d1-cf970547f932/deploys/6b240e4165bf651a1c5c3fe4)

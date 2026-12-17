@@ -1,9 +1,9 @@
 # Empalme actual - Analista Mundial Pro
 
-**Fecha:** 2026-07-30
-**Rama:** `master` (verificada desde `codex/release-production`)
-**Ultimo commit remoto verificado:** `dd53175 fix: preserve UTF-8 lineup availability labels`
-**Produccion:** `https://analista-mundial-pro.netlify.app` activa; el deploy de `ec6ba7c` quedó `ready`.
+**Fecha:** 2026-12-17
+**Rama:** `master`
+**Último commit remoto verificado:** `cd8ad76 fix(match): align team names with search results`
+**Producción:** [Analista Mundial Pro](https://analista-mundial-pro.netlify.app) sirve el commit `cd8ad76`. [Deploy de Netlify](https://app.netlify.com/sites/6073f21c-d88f-48ea-95d1-cf970547f932/deploys/6b240bc2e685a03aa274bfa1) publicado y en estado `ready` a las 11:21 COT.
 **Regla operativa:** no hacer deploy manual ni promover Netlify sin autorizacion explicita del owner.
 
 ## 1. Estado actual confiable
@@ -79,7 +79,7 @@ Remove-Item Env:\SMOKE_BASE_URL
 
 | Fecha | IA | Tareas | Resultado | Siguiente paso |
 |---|---|---|---|---|
-| 2026-12-17 | Codex | Unificar los nombres de selecciones entre el buscador y la cabina. | El encabezado y el título de la pestaña comparten el formato que elimina el sufijo del proveedor «National Team» al mostrar selecciones, incluso en detalles leídos de caché. Regresión local con los tres cruces observados en producción: Spain–Cape Verde Islands, Belgium–Egypt y Saudi Arabia–Uruguay. | Publicación pendiente. |
+| 2026-12-17 | Codex | Unificar los nombres de selecciones entre el buscador y la cabina. | El encabezado y el título de la pestaña comparten el formato que elimina el sufijo del proveedor «National Team», incluso en detalles leídos de caché. El commit `cd8ad76` se publicó desde `origin/master` y Netlify confirmó que quedó activo en producción. | Verificación de producción completada (véase la sección 9). |
 | 2026-12-17 | Codex | Conservar el foco al buscar partidos. | El botón usa `aria-disabled` durante la consulta y el handler evita solicitudes duplicadas. En Edge, Narrador anunció el 503 simulado, el foco siguió en Buscar partidos y un segundo Enter completó el reintento sin pulsar Tab. Playwright cubre el foco y el bloqueo de envíos repetidos. | Sin pendientes de esta prueba local. |
 | 2026-12-16 | Codex | Corrección de los cuatro hallazgos de la auditoría del dashboard. | El buscador anuncia el error en una región de alerta persistente. Playwright verificó un HTTP 503 simulado y un reintento exitoso, el encabezado principal y el título de la cabina, el acceso a Administración a 320 px y la descarga exclusiva del fondo móvil WebP (50.004 bytes frente a 1.845.660 del PNG). | Narrador de Windows en Edge anunció el 503. El botón pierde el foco mientras está deshabilitado. El reintento con teclado funciona al volver al botón y pulsar Enter. Queda pendiente conservar el foco durante la consulta. |
 | 2026-07-30 | Codex | Salvaguarda visual para análisis con solo calendario. | Cuando no existen estadísticas base confirmadas, la cobertura del análisis baja a 35%; además, un empate como resultado modal ya no se describe erróneamente como partido parejo por la brecha frente a los equipos. Verificado: 32 pruebas de análisis/proveedor/UI, TypeScript, lint y `git diff --check`. | Publicar y repetir smoke de cabina Football-Data.org. |
@@ -95,3 +95,15 @@ Remove-Item Env:\SMOKE_BASE_URL
 | 2026-07-15 | Codex | Segundo barrido multiagente: provider errors ya no se esconden como 404, rate limit persistente degrada a memoria si falla Postgres, overrides limita body real sin depender de `Content-Length`, surebets y rails moviles mejoran accesibilidad, Node alineado a 22, docs de produccion historica aclaradas, matriz QA con entradas sugeridas, test de encoding cubre docs/tests/scripts activos y CSS `.local-mode` huerfano eliminado. | Verificado: `npm test` 216 passed/9 skipped, `npm run test:e2e` 11 passed/1 skipped, `npm run build` OK, `npx tsc --noEmit` OK, `npm run lint` OK, `git diff --check` OK. Secret scan activo sin llaves reales. | Commit y push autorizados por owner al cierre de esta sesion. |
 | 2026-07-15 | Codex | Auditoria multiagente read-only por dominios: frontend/UI, backend/API, proveedores/modelo/datos y docs/config/tests. Limpieza P1/P2 con TDD: slots visuales de alineaciones fuera de `starters`, una sola observacion de jugador cuando no hay datos individuales, contador de API usage monotonico, home con fecha Colombia actual, GET/export sin persistencia, historico best-effort, estado de providers consistente, Footballdata.io no confirma stats vacias, MarketTable con boton semantico, docs activas depuradas y smoke productivo exige URL explicita. | Verificado: `npm test` 211 passed/9 skipped, `npm run test:e2e` 11 passed/1 skipped, `npm run build` OK, `npx tsc --noEmit` OK, `npm run lint` OK, `git diff --check` OK. Secret scan activo y amplio sin llaves reales. | Si el owner autoriza, revisar diff final y hacer commit local. No hacer push/deploy sin autorizacion explicita. |
 | 2026-07-14 | Codex | Cierre QA real/export: smoke local, busquedas por Mundial/Premier/Champions/LaLiga/fecha vacia, export HTML local y produccion solo lectura. | Commit `02c7a2f`. Local OK; produccion historica respondio 404, por tanto smoke productivo pendiente. | Confirmar URL activa/Netlify antes de certificar produccion. |
+
+## 9. Verificación de producción del 2026-12-17
+
+Netlify publicó `cd8ad76029e6c603267555411208891cd332dcb2` desde `origin/master` y confirmó que era el deploy activo. [Deploy en Netlify](https://app.netlify.com/sites/6073f21c-d88f-48ea-95d1-cf970547f932/deploys/6b240bc2e685a03aa274bfa1)
+
+En Chromium con una vista móvil de 390 px, el buscador de producción devolvió HTTP 200 y tres resultados para el 15 de junio de 2026. Cada cabina respondió HTTP 200. Los nombres del encabezado principal, incluido su nombre accesible, y del título de la pestaña coincidieron con los del buscador.
+
+| Partido | Título de la pestaña |
+|---|---|
+| [Spain vs. Cape Verde Islands](https://analista-mundial-pro.netlify.app/match/footballdata-io--204644) | Spain vs. Cape Verde Islands · Analista Mundial Pro |
+| [Belgium vs. Egypt](https://analista-mundial-pro.netlify.app/match/footballdata-io--204624) | Belgium vs. Egypt · Analista Mundial Pro |
+| [Saudi Arabia vs. Uruguay](https://analista-mundial-pro.netlify.app/match/footballdata-io--204630) | Saudi Arabia vs. Uruguay · Analista Mundial Pro |

@@ -21,6 +21,50 @@ function hasPostgresDatabaseUrl() {
   );
 }
 
+test("la búsqueda anuncia un 503 y permite reintentar", async ({ page }) => {
+  const detail = "No se pudo consultar la jornada. Intenta de nuevo.";
+  let releaseFirstResponse!: () => void;
+  const firstResponse = new Promise<void>((resolve) => {
+    releaseFirstResponse = resolve;
+  });
+  let attempts = 0;
+  await page.route("**/api/matches?**", async (route) => {
+    attempts += 1;
+    if (attempts === 1) {
+      await firstResponse;
+      return route.fulfill({ status: 503, json: { detail } });
+    }
+    return route.fulfill({
+      json: { mode: "demo", source: "Muestra local", warnings: [], matches: [] },
+    });
+  });
+
+  await page.goto("/");
+  const finder = page.getByRole("region", { name: /Selecciona la jornada/ });
+  const alert = finder.getByRole("alert");
+  const search = finder.getByRole("button", { name: /Buscar partidos|Consultando/ });
+  await expect(alert).toBeEmpty({ timeout: 3000 });
+  await search.focus();
+  await page.keyboard.press("Enter");
+  try {
+    await expect(search).toBeDisabled();
+    await expect(search).toBeFocused({ timeout: 3000 });
+    await page.keyboard.press("Enter");
+    await expect(finder.getByRole("status")).toBeVisible();
+  } finally {
+    releaseFirstResponse();
+  }
+  await expect(alert).toBeVisible();
+  await expect(alert).toHaveText(detail);
+  await expect(search).toBeFocused();
+  expect(attempts).toBe(1);
+  await page.keyboard.press("Enter");
+  await expect(finder.getByText("0 partidos encontrados")).toBeVisible();
+  await expect(alert).toBeEmpty();
+  await expect(search).toBeFocused();
+  expect(attempts).toBe(2);
+});
+
 async function deleteManualOverride(description: string) {
   const databaseUrl = process.env.DATABASE_URL?.trim();
   if (!databaseUrl) return;
@@ -100,6 +144,10 @@ test("busca y analiza un partido demo", async ({ page }) => {
     page.waitForURL(/\/match\/demo-col-bra/),
     firstAnalysis.click(),
   ]);
+  await expect(page).toHaveTitle("Colombia vs. Brasil · Analista Mundial Pro");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Colombia vs. Brasil" }),
+  ).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "Lectura ejecutiva" }),
   ).toBeVisible();

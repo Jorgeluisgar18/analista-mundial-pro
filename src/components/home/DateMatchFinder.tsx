@@ -37,6 +37,7 @@ export function DateMatchFinder({ initialDate }: { initialDate: string }) {
   const [error, setError] = useState("");
 
   async function searchMatches(nextDate = date, nextCompetition = competition) {
+    if (loading) return;
     setLoading(true);
     setError("");
     setResult(null);
@@ -112,7 +113,7 @@ export function DateMatchFinder({ initialDate }: { initialDate: string }) {
           className="primary-button"
           type="button"
           onClick={() => searchMatches()}
-          disabled={loading}
+          aria-disabled={loading}
         >
           <SearchIcon />
           {loading ? "Consultando..." : "Buscar partidos"}
@@ -124,7 +125,9 @@ export function DateMatchFinder({ initialDate }: { initialDate: string }) {
           Consultando proveedores sin exponer claves en el navegador...
         </p>
       ) : null}
-      {error ? <p className="form-error">{error}</p> : null}
+      <div role="alert" aria-atomic="true">
+        {error ? <p className="form-error">{error}</p> : null}
+      </div>
 
       {result ? (
         <div className="search-result" aria-live="polite">

@@ -1,6 +1,34 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("responsive layout", () => {
+  test("Administración sigue accesible en la home a 320px", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 740 });
+    await page.goto("/");
+    const navigation = page.getByRole("navigation", {
+      name: "Navegación principal",
+    });
+    const admin = navigation.getByRole("link", { name: "Administración" });
+    await expect(admin).toBeVisible({ timeout: 3000 });
+    await expect(admin).toHaveAttribute("href", "/auth/sign-in");
+    expect((await admin.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(320);
+  });
+
+  test("la cabina móvil descarga el fondo WebP reducido", async ({ page }) => {
+    await page.route(/\/_next\/image\?/, (route) => route.abort());
+    const backgrounds: Array<{ path: string; status: number }> = [];
+    page.on("response", (response) => {
+      const { pathname } = new URL(response.url());
+      if (pathname.startsWith("/stadium-night")) {
+        backgrounds.push({ path: pathname, status: response.status() });
+      }
+    });
+    await page.goto("/match/demo-col-bra");
+    expect(backgrounds).toEqual([{ path: "/stadium-night-mobile.webp", status: 200 }]);
+  });
+
   test("la cabina móvil conserva navegación y acciones", async ({ page }) => {
     await page.goto("/match/demo-col-bra");
     await expect(page.getByText("Colombia").first()).toBeVisible();

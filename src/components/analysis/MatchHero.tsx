@@ -19,8 +19,11 @@ export function MatchHero({ analysis }: { analysis: AnalysisResult }) {
       <span className="section-kicker">
         {match.competition.name} · {match.competition.stage}
       </span>
-      <div className="match-versus">
-        <div>
+      <h1
+        className="match-versus"
+        aria-label={`${match.homeTeam.name} vs. ${match.awayTeam.name}`}
+      >
+        <span className="match-versus-team">
           <TeamVisual
             team={match.homeTeam}
             competitionKind={match.competition.kind}
@@ -28,9 +31,9 @@ export function MatchHero({ analysis }: { analysis: AnalysisResult }) {
             size="hero"
           />
           <strong>{match.homeTeam.name}</strong>
-        </div>
-        <i>×</i>
-        <div>
+        </span>
+        <i aria-hidden="true">×</i>
+        <span className="match-versus-team">
           <strong>{match.awayTeam.name}</strong>
           <TeamVisual
             team={match.awayTeam}
@@ -38,8 +41,8 @@ export function MatchHero({ analysis }: { analysis: AnalysisResult }) {
             side="away"
             size="hero"
           />
-        </div>
-      </div>
+        </span>
+      </h1>
       <p>{matchMetaText(match)}</p>
       <span className="match-status">Análisis preliminar</span>
       {analysis.manuallyUpdated ? (

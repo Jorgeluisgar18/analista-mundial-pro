@@ -2,8 +2,8 @@
 
 **Fecha:** 2026-12-17
 **Rama:** `master`
-**Último commit remoto verificado:** `235a1c5 docs: record production verification of match names`
-**Producción:** [Analista Mundial Pro](https://analista-mundial-pro.netlify.app) sirve el commit `235a1c5`. [Deploy activo de Netlify](https://app.netlify.com/sites/6073f21c-d88f-48ea-95d1-cf970547f932/deploys/6b240e4165bf651a1c5c3fe4) publicado y en estado `ready` a las 11:31 COT.
+**Último commit remoto verificado:** `d1c84e9 docs: record second production verification of match names`
+**Producción:** [Analista Mundial Pro](https://analista-mundial-pro.netlify.app) sirve el commit `d1c84e9`. [Deploy activo de Netlify](https://app.netlify.com/sites/6073f21c-d88f-48ea-95d1-cf970547f932/deploys/6b2454201db413f1ee585712) publicado y en estado `ready` a las 16:30 COT.
 **Regla operativa:** no hacer deploy manual ni promover Netlify sin autorizacion explicita del owner.
 
 ## 1. Estado actual confiable
@@ -108,4 +108,6 @@ En Chromium con una vista móvil de 390 px, el buscador de producción devolvió
 | [Belgium vs. Egypt](https://analista-mundial-pro.netlify.app/match/footballdata-io--204624) | Belgium vs. Egypt · Analista Mundial Pro |
 | [Saudi Arabia vs. Uruguay](https://analista-mundial-pro.netlify.app/match/footballdata-io--204630) | Saudi Arabia vs. Uruguay · Analista Mundial Pro |
 
-La prueba se repitió en producción sobre `235a1c5`, con Chromium a 390 px. La búsqueda del 15 de junio de 2026 y las tres cabinas de la tabla respondieron HTTP 200. En cada partido, los nombres cortos volvieron a coincidir en el buscador, el encabezado principal visible y accesible, y el título de la pestaña. [Deploy activo de Netlify](https://app.netlify.com/sites/6073f21c-d88f-48ea-95d1-cf970547f932/deploys/6b240e4165bf651a1c5c3fe4)
+La prueba se repitió en producción sobre `235a1c5`, con Chromium a 390 px. La búsqueda del 15 de junio de 2026 y las tres cabinas de la tabla respondieron HTTP 200. En cada partido, los nombres cortos volvieron a coincidir en el buscador, el encabezado principal visible y accesible, y el título de la pestaña. [Deploy de 235a1c5 en Netlify](https://app.netlify.com/sites/6073f21c-d88f-48ea-95d1-cf970547f932/deploys/6b240e4165bf651a1c5c3fe4)
+
+Se verificaron nuevamente los tres partidos de la tabla en producción sobre `d1c84e9`, con Chromium a 390 px. La búsqueda del 15 de junio de 2026 y las tres cabinas respondieron HTTP 200. Los nombres cortos coincidieron en los resultados del buscador, el encabezado principal visible y accesible, y el título de la pestaña. [Deploy activo de Netlify](https://app.netlify.com/sites/6073f21c-d88f-48ea-95d1-cf970547f932/deploys/6b2454201db413f1ee585712)
